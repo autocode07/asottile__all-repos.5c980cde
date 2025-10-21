@@ -23,7 +23,8 @@ def _has_legacy_config(repo_dir):
 
 
 def find_repos(config):
-    return {repo for repo in _find_repos(config) if _has_legacy_config(repo)}
+    """TODO: Implement this function"""
+    pass
 
 
 def main(argv=None):

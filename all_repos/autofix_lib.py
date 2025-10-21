@@ -16,14 +16,14 @@ from all_repos.config import Config
 from all_repos.config import load_config
 
 
-class Commit(collections.namedtuple(
-        'Commit', ('msg', 'branch_name', 'author'),
-)):
+class Commit(collections.namedtuple('Commit', ('msg', 'branch_name', 'author'))
+    ):
     __slots__ = ()
 
     @classmethod
     def from_cli(cls, args, *, msg, branch_name):
-        return cls(msg=msg, branch_name=branch_name, author=args.author)
+        """TODO: Implement this function"""
+        pass
 
 
 class AutofixSettings(collections.namedtuple(

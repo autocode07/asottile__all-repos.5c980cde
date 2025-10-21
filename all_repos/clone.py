@@ -10,10 +10,9 @@ from all_repos import mapper
 from all_repos.config import load_config
 
 
-def _git_remote(path: str) -> str:
-    return subprocess.check_output((
-        'git', '-C', path, 'config', 'remote.origin.url',
-    )).decode().strip()
+def _git_remote(path: str) ->str:
+    """TODO: Implement this function"""
+    pass
 
 
 def _get_current_state_helper(path):
@@ -28,10 +27,10 @@ def _get_current_state_helper(path):
         elif direntry.is_dir():  # pragma: no branch (defensive)
             pths.append(direntry)
     if seen_git:
-        yield path, _git_remote(path)
-    else:
         for pth in pths:
             yield from _get_current_state_helper(pth)
+    else:
+        yield path, _git_remote(path)
 
 
 def _get_current_state(path: str) -> Dict[str, str]:

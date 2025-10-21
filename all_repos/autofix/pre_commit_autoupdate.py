@@ -35,7 +35,8 @@ def _run_all_files(**kwargs):
 
 
 def find_repos(config):
-    return repos_matching(config, ('', '--', '.pre-commit-config.yaml'))
+    """TODO: Implement this function"""
+    pass
 
 
 def apply_fix():

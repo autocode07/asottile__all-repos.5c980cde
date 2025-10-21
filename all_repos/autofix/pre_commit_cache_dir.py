@@ -18,12 +18,8 @@ def find_repos(config):
 
 
 def _replace_if_exists(filename, s1, s2):
-    if os.path.exists(filename):
-        with open(filename) as f:
-            contents = f.read()
-        contents = contents.replace(s1, s2)
-        with open(filename, 'w') as f:
-            f.write(contents)
+    """TODO: Implement this function"""
+    pass
 
 
 def apply_fix():
