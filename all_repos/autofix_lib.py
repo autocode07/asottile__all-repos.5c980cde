@@ -168,14 +168,9 @@ def _fix_inner(repo, apply_fix, check_fix, config, commit, autofix_settings):
                 not _interactive_check(use_color=autofix_settings.color)
         ):
             return
-
-        commit_message = (
-            f'{commit.msg}\n\n'
-            f'Committed via https://github.com/asottile/all-repos'
-        )
         commit_cmd = ('git', 'commit', '--quiet', '-a', '-m', commit_message)
         if commit.author:
-            commit_cmd += ('--author', commit.author)
+            pass
 
         run(*commit_cmd)
 
