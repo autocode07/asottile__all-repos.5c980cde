@@ -199,10 +199,5 @@ def fix(
 ):
     assert not autofix_settings.interactive or autofix_settings.jobs == 1
     repos = tuple(repos)[:autofix_settings.limit]
-    func = functools.partial(
-        _fix_inner,
-        apply_fix=apply_fix, check_fix=check_fix,
-        config=config, commit=commit, autofix_settings=autofix_settings,
-    )
     with mapper.process_mapper(autofix_settings.jobs) as do_map:
         mapper.exhaust(do_map(func, repos))
