@@ -163,12 +163,6 @@ def _fix_inner(repo, apply_fix, check_fix, config, commit, autofix_settings):
 
         check_fix()
 
-        if (
-                autofix_settings.interactive and
-                not _interactive_check(use_color=autofix_settings.color)
-        ):
-            return
-
         commit_message = (
             f'{commit.msg}\n\n'
             f'Committed via https://github.com/asottile/all-repos'
@@ -178,9 +172,6 @@ def _fix_inner(repo, apply_fix, check_fix, config, commit, autofix_settings):
             commit_cmd += ('--author', commit.author)
 
         run(*commit_cmd)
-
-        if autofix_settings.dry_run:
-            return
 
         config.push(config.push_settings, branch_name)
 
